@@ -1,0 +1,19 @@
+class Solution {
+    /**
+     * @param {number[]} nums
+     * @param {number} target
+     * @return {number[]}
+     */
+    twoSum(nums, target) {
+        var map = new Map();
+        map.set(nums[0], 0);
+        for(var i=1 ; i<nums.length ; i++)
+        {
+            if(map.has(target - nums[i]))
+            {
+                return [map.get(target-nums[i]), i]
+            }
+            map.set(nums[i], i)
+        }
+    }
+}
